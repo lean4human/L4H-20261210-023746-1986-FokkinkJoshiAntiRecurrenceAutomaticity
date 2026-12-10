@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest allowed dimension is two. A coordinate equal to one is admitted, and dimension one and zero coordinates are excluded by the strict inequalities.",
+      "clause": "positive-coefficients",
+      "conclusion": "For each fixed admissible vector the target requires its own complementary pair and a machine computing that pair’s discrepancy.",
+      "definitions": "Fin k has one index per coordinate. Coordinate j.val corresponds to the paper coordinate j.val + 1, preserving the written coefficient order.",
+      "dependencies": "Mathlib natural numbers and Fin carry the discrete domains. Pointwise positivity also yields the trace lower bound needed for positional digits.",
+      "hypotheses": "The inequalities 1 < k and 0 < a j for every coordinate are the two restrictions in §1 and Conjecture 4.",
+      "nonvacuity": "The vector (1, 1) satisfies both conditions and is the paper’s anti-Fibonacci example in §1.",
+      "quantifiers": "The paper takes arbitrary dimension k and an arbitrary positive integral vector of that dimension. Lean binds both k and a universally before the source and machine witnesses.",
+      "scope_and_credit": "Fokkink and Joshi quantify over all such vectors in Conjecture 4. The A₁-bound in Theorem 12 applies to the preprint’s restricted theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constraints A 0 = B 0 = 0 extend the two positive sequences by the same auxiliary value. The partition ranges over x > 0 and positive indices, so the shared auxiliary value is outside the partition.",
+      "clause": "complementary-pair",
+      "conclusion": "The two positive ranges are disjoint and cover the positive integers, giving the complementary pair specified immediately before equation (3).",
+      "definitions": "For a fixed positive x, existence of a positive index in A is equivalent to absence of a positive index in B. This expresses exhaustive and exclusive membership, and strict increase prevents repetitions.",
+      "dependencies": "The partition and StrictMono fields follow the definition in §1. Extending a strictly increasing positive sequence by zero preserves strict increase.",
+      "hypotheses": "The source is considered for the coefficient vector admitting the associated linear form. Zero values and strict monotonicity ensure both sequences are positive at each positive index.",
+      "nonvacuity": "Lemma 3 provides a complementary pair for every admissible vector. The first terms for (1, 1) are A₁ = 3 and B₁ = 1 in the paper.",
+      "quantifiers": "StrictMono is required of each sequence, and the partition condition covers every positive integer with witnesses restricted to the positive indices.",
+      "scope_and_credit": "The partition is the one used by Fokkink and Joshi for anti-recurrences, following Kimberling and Moses. The next source field imposes the specific anti-recurrence equation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n₀ = 0 the block is B₁ through Bₖ. At the last coordinate j.val = k − 1, its index is k(n₀ + 1). No term of the block reads B at zero.",
+      "clause": "block-recurrence",
+      "conclusion": "The recurrence determines each A term from the corresponding weighted B block and has the same equality direction and indexing as equation (3).",
+      "definitions": "With paper j = j.val + 1 the summand a_j B_{k(n−1)+j} becomes a j * B (k * n₀ + j.val + 1), preserving both factors and the coefficient order.",
+      "dependencies": "The equality uses a natural-number sum over Fin k and ordinary natural-number multiplication. The conversion of indices uses n = n₀ + 1.",
+      "hypotheses": "The sum applies to the same complementary pair and positive linear form as in §1. It reads B at the k consecutive indices belonging to the block.",
+      "nonvacuity": "For a = (1, 1) the initial block B₁ = 1, B₂ = 2 gives A₁ = 3, as in the preprint introduction.",
+      "quantifiers": "Equation (3) holds for every paper index n ≥ 1 and sums all k terms. Lean quantifies over n₀ : ℕ and sets the paper index to n₀ + 1.",
+      "scope_and_credit": "Equation (3) is the defining anti-recurrence relation in Fokkink and Joshi’s §1, with the B-block coefficients in the original order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper determines the entries from index one. Equality at zero follows from the common zero extension, giving equality as functions on all natural indices.",
+      "clause": "existence-and-uniqueness",
+      "conclusion": "The target requires an actual pair satisfying Source and equality of both sequences for every competing source pair. This is the existence and uniqueness established by Lemma 3.",
+      "definitions": "The source predicate consists of the auxiliary values, monotonicity, complementary partition, and block recurrence. These encode the positive pair characterized in Lemma 3.",
+      "dependencies": "Lemma 3 on p. 4 supplies existence and uniqueness. Its block construction applies to equation (3) and the natural numbers as defined on p. 3.",
+      "hypotheses": "Lemma 3 assumes the positive linear form in the dimension and indexing convention of §1, which are the outer hypotheses of the target.",
+      "nonvacuity": "The witness A and B must satisfy Source before any automaticity condition can be met. Lemma 3 constructs the unique pair by choosing each B block and computing its A term.",
+      "quantifiers": "For each admissible k and a, Lean chooses A and B. It then quantifies over every alternative pair A′ and B′ satisfying the same source predicate.",
+      "scope_and_credit": "Existence and uniqueness belong to the preprint’s Lemma 3. Conjecture 4 adds automaticity of the discrepancy for that already determined pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the output is A₁ − κ and can be negative. At the auxiliary index zero the expression evaluates to zero, outside the output requirement.",
+      "clause": "trace-slope-discrepancy",
+      "conclusion": "The data supplied to Automatic are the exact base τ and exact signed discrepancy Aₙ − κn in Conjecture 4.",
+      "definitions": "The natural trace is the sum τ, the natural slope is κ = kτ + 1, and the discrepancy is the integer subtraction of κn from Aₙ.",
+      "dependencies": "The trace definition in §1 and the slope in Conjecture 4 fix the arithmetic. The Lean casts to ℤ occur before subtraction, preserving negative differences.",
+      "hypotheses": "Each coefficient is at least one, so τ ≥ k > 1, supplying an admissible base for the specified automaton.",
+      "nonvacuity": "For (1, 1), τ = 2 and κ = 5. With the preprint’s A₁ = 3, the integer discrepancy is −2 at the first index.",
+      "quantifiers": "The coefficient sum is over all k coordinates of the chosen vector. The slope depends on that vector, and the discrepancy is evaluated for each positive index n.",
+      "scope_and_credit": "The precise base and slope belong to Fokkink and Joshi’s Conjecture 4. The bounded-discrepancy question on p. 6 is implied by the finiteness of the output range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target reads the standard expansion on positive indices, from the first term onward. An output at index zero could be assigned independently by a fresh initial state, so including an auxiliary zero would not change positive-index automaticity.",
+      "clause": "automaticity",
+      "conclusion": "The equality at every positive n is to the value of the exact discrepancy for the chosen source A. The target asserts this automaticity in the positive direction.",
+      "definitions": "Fin base represents the digit alphabet. The reversed Nat.digits list is fed from the initial state to evalFrom in most-significant-first order, and the output map sends the terminal state to an integer.",
+      "dependencies": "The definition on p. 5 gives the base-input DFAO criterion. The state outputs in its example and the MSD machines in §2 and §3 agree with the Lean convention. If the displayed λ signature is read as a last-transition output, that output can be stored in the finite state on nonempty input.",
+      "hypotheses": "The positive coefficient hypotheses imply τ ≥ k > 1. Thus all standard digits lie below τ and the modulo expression used to construct Fin digits leaves their values intact.",
+      "nonvacuity": "The start state supplies an element of Q, and Fintype Q makes the image of the integer output map finite. The machine must compute every positive index of an existing source.",
+      "quantifiers": "Once the vector and unique pair are fixed, there exist a finite state set, a deterministic machine and an integer output map. A single such machine must give the required output for every positive n.",
+      "scope_and_credit": "The paper states this unrestricted automaticity in Conjecture 4 and proves special families. TrureTuring’s fixed result supplies the general proof and computes the discrepancy on all natural indices, including the positive indices required here.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "476132fb490d839afddd59e5bc2991de35d1adde3adf6ac59d67da7dc6ec68b9",
+  "repository": "lean4human/L4H-20261210-023746-1986-FokkinkJoshiAntiRecurrenceAutomaticity",
+  "reviewer_operation": "site-review-whXg3PQZG4_bU014aroUUAtK7WVAPRIGHYanLSpna5E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses account for each obligation in the frozen README and preprint: the admissible vectors, equation (3) and its complementary ranges, the existence and uniqueness from Lemma 3, the trace and slope of Conjecture 4, and its exact base-trace DFAO output for every positive index. The preprint’s special cases and the broader question in §5 leave the stated quantifiers of Conjecture 4 intact.",
+  "source_digest": "d7048c1c0cc7d73a3a96228ea5a0fa3cef2f74b63834f28a05568b22a42e49da",
+  "target_id": "proposition"
+}
