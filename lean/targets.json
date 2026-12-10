@@ -24,6 +24,30 @@
           "value": "若猜想成立，只需用有限状态机读入索引的数字，就能求出每个这类反递推序列偏离线性序列 $\\kappa n$ 的精确差值。"
         }
       },
+      "review": {
+        "boundary_cases": "The first source block uses B₁ through Bₖ. Both zero entries are auxiliary. The output requirement starts at n = 1, and trace ≥ k > 1 ensures the standard positional digit alphabet.",
+        "correspondence": {
+          "conclusion": "For each admitted vector there is a unique source pair, as in Lemma 3, and the discrepancy of that pair has a finite deterministic base-trace evaluator on every positive index.",
+          "correspondence": "Paper indices n and j correspond to the Lean indices n₀ + 1 and j.val + 1. The positive sequences extend by zero, and the DFA reads the standard expansion from the most significant digit to recover the exact signed discrepancy.",
+          "definitions": "Source encodes strict increase, exclusive coverage of the positive integers, and equation (3). Trace, slope, and discrepancy implement the specified coefficient sum, slope, and signed difference. Automatic encodes the base-reading finite machine.",
+          "hypotheses": "The outer quantifiers cover every natural dimension greater than one and every vector of positive integers indexed by Fin k. These are precisely the restrictions in the preprint.",
+          "reviewer": "site-review-whXg3PQZG4_bU014aroUUAtK7WVAPRIGHYanLSpna5E",
+          "scope": "The target covers the unrestricted positive-coefficient formulation. The preprint gives restricted results, including Theorem 12 under A₁-boundedness. The broader complementary-sequence question of §5 concerns a different class.",
+          "source_statement": "The frozen README states the precise Conjecture 4 on p. 6, using §1 and equation (3) on p. 3, Lemma 3 on p. 4, and the base-reading DFAO definition on p. 5."
+        },
+        "dependencies": "The target imports Mathlib for finite sums, strict monotonicity, digits, finite types, and DFA evaluation. The source evidence comes from equation (3), Lemma 3, the DFAO definition, and Conjecture 4.",
+        "domains": "The length and coefficients are natural numbers with the specified strict lower bounds. Both sequences take natural values and are positive at positive indices. The discrepancy and each machine output take integer values.",
+        "evidence": {
+          "audit_sha256": "df14292f2767796709e67b593467414e8166bdc0a9aac4d1a9e80fc3bb079fca",
+          "owner_pull_request": 1,
+          "proposal_sha256": "476132fb490d839afddd59e5bc2991de35d1adde3adf6ac59d67da7dc6ec68b9"
+        },
+        "nonvacuity": "Lemma 3 gives a pair for every admissible coefficient vector. The target includes this existence and the uniqueness of the pair. The preprint gives the anti-Fibonacci sequence for the admissible vector (1, 1).",
+        "preparer": "site-publication-5ac378ac4645dc68c4220587820d6e3b7fec0e28",
+        "reviewer": "site-review-whXg3PQZG4_bU014aroUUAtK7WVAPRIGHYanLSpna5E",
+        "source_sha256": "d7048c1c0cc7d73a3a96228ea5a0fa3cef2f74b63834f28a05568b22a42e49da",
+        "target_digest": "c608694b628899b5f6aeda8ac8dd9a08a9ebfa92f458cb41defb8bee599cd757"
+      },
       "source": {
         "authors": [
           "Robbert Fokkink",
@@ -35,7 +59,7 @@
         "revision": "5ac378ac4645dc68c4220587820d6e3b7fec0e28",
         "sha256": "d7048c1c0cc7d73a3a96228ea5a0fa3cef2f74b63834f28a05568b22a42e49da"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c608694b628899b5f6aeda8ac8dd9a08a9ebfa92f458cb41defb8bee599cd757"
     }
   }
