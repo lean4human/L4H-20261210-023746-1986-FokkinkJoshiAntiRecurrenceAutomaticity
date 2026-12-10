@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $k>1$ be an integer and let $a=(a_1,\\ldots,a_k)$ have positive integer entries.",
+      "id": "positive-coefficients",
+      "lean_fragment": "  ∀ (k : ℕ) (a : Fin k → ℕ), 1 < k → (∀ j, 0 < a j) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A=(A_n)_{n\\ge 1}$ and $B=(B_n)_{n\\ge 1}$ be the complementary pair determined by the linear form $f(x)=a\\cdot x$. Thus $A$ and $B$ are strictly increasing sequences of positive integers, every positive integer occurs in exactly one of them",
+      "id": "complementary-pair",
+      "lean_fragment": "structure FokkinkJoshiAntiRecurrence.Source\n    (k : ℕ) (a : Fin k → ℕ) (A B : ℕ → ℕ) : Prop where\n  zeroA : A 0 = 0\n  zeroB : B 0 = 0\n  monoA : StrictMono A\n  monoB : StrictMono B\n  partition : ∀ x : ℕ, 0 < x →\n    ((∃ n : ℕ, 0 < n ∧ A n = x) ↔ ¬ ∃ m : ℕ, 0 < m ∧ B m = x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every $n\\ge 1$,\n$$\nA_n=\\sum_{j=1}^{k}a_j B_{k(n-1)+j}.\n$$",
+      "id": "block-recurrence",
+      "lean_fragment": "  recurrence : ∀ n : ℕ, A (n + 1) = ∑ j : Fin k, a j * B (k * n + j.val + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The pair $A,B$ exists and is unique by Lemma 3 of the source.",
+      "id": "existence-and-uniqueness",
+      "lean_fragment": "    ∃ A B : ℕ → ℕ, FokkinkJoshiAntiRecurrence.Source k a A B ∧\n      (∀ A' B', FokkinkJoshiAntiRecurrence.Source k a A' B' → A' = A ∧ B' = B) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $\\tau=\\sum_{j=1}^{k}a_j$ and $\\kappa=k\\tau+1$. For every such coefficient vector $a$, is the integer-valued sequence $(A_n-\\kappa n)_{n\\ge 1}$ $\\tau$-automatic?",
+      "id": "trace-slope-discrepancy",
+      "lean_fragment": "def FokkinkJoshiAntiRecurrence.trace (k : ℕ) (a : Fin k → ℕ) : ℕ :=\n  ∑ j, a j\n\ndef FokkinkJoshiAntiRecurrence.slope (k : ℕ) (a : Fin k → ℕ) : ℕ :=\n  k * FokkinkJoshiAntiRecurrence.trace k a + 1\n\ndef FokkinkJoshiAntiRecurrence.discrepancy\n    (k : ℕ) (a : Fin k → ℕ) (A : ℕ → ℕ) (n : ℕ) : ℤ :=\n  (A n : ℤ) - (FokkinkJoshiAntiRecurrence.slope k a : ℤ) * n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\tau$-automatic means that a deterministic finite automaton with integer outputs reads the standard base-$\\tau$ expansion of each positive integer $n$, most significant digit first, and outputs $A_n-\\kappa n$.",
+      "id": "automaticity",
+      "lean_fragment": "def FokkinkJoshiAntiRecurrence.digits\n    (base : ℕ) (hbase : 0 < base) (n : ℕ) : List (Fin base) :=\n  (Nat.digits base n).reverse.map fun d => ⟨d % base, Nat.mod_lt d hbase⟩\n\n/-- A finite deterministic machine with an integer output for each state. -/\ndef FokkinkJoshiAntiRecurrence.Automatic (base : ℕ) (f : ℕ → ℤ) : Prop :=\n  ∃ hbase : 0 < base, ∃ Q : Type, ∃ _ : Fintype Q,\n    ∃ machine : DFA (Fin base) Q, ∃ output : Q → ℤ,\n      ∀ n : ℕ, 0 < n →\n        output (machine.evalFrom machine.start\n          (FokkinkJoshiAntiRecurrence.digits base hbase n)) = f n\n\n/-- Fokkink and Joshi, arXiv:2506.13337v1, Conjecture 4. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (k : ℕ) (a : Fin k → ℕ), 1 < k → (∀ j, 0 < a j) →\n    ∃ A B : ℕ → ℕ, FokkinkJoshiAntiRecurrence.Source k a A B ∧\n      (∀ A' B', FokkinkJoshiAntiRecurrence.Source k a A' B' → A' = A ∧ B' = B) ∧\n      FokkinkJoshiAntiRecurrence.Automatic (FokkinkJoshiAntiRecurrence.trace k a)\n        (FokkinkJoshiAntiRecurrence.discrepancy k a A)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5ac378ac4645dc68c4220587820d6e3b7fec0e28",
+  "reading": {
+    "en": {
+      "contribution": "The target quantifies over all allowed dimensions and coefficient vectors. It specifies the unique complementary pair, the block recurrence, and a finite-state integer output on every positive index for the exact discrepancy with slope k times the trace plus one.",
+      "credit": "Robbert Fokkink and Gandhar Joshi state Conjecture 4 in arXiv:2506.13337v1, following the work of Kimberling and Moses and the terminology used by Bosma et al. The preprint proves the A₁-bounded case in Theorem 12. The fixed TrureTuring declaration supplies the whole-family formal proof.",
+      "motivation": "Complementary anti-recurrences pair a linear progression with a discrepancy that can fluctuate. Conjecture 4 asks whether the exact fluctuations for every positive integral coefficient vector can be read from the base-trace digits of the index by a finite machine.",
+      "statement": "Let $k>1$ be an integer and let $a=(a_1,\\ldots,a_k)$ have positive integer entries. Let $A=(A_n)_{n\\ge 1}$ and $B=(B_n)_{n\\ge 1}$ be the complementary pair determined by the linear form $f(x)=a\\cdot x$. Thus $A$ and $B$ are strictly increasing sequences of positive integers, every positive integer occurs in exactly one of them, and for every $n\\ge 1$,\n$$\nA_n=\\sum_{j=1}^{k}a_j B_{k(n-1)+j}.\n$$\n\nPut $\\tau=\\sum_{j=1}^{k}a_j$ and $\\kappa=k\\tau+1$. For every such coefficient vector $a$, is the integer-valued sequence $(A_n-\\kappa n)_{n\\ge 1}$ $\\tau$-automatic?",
+      "title": "The Clergyman’s Conjecture for positive-coefficient anti-recurrence sequences"
+    },
+    "zh": {
+      "contribution": "Lean 目标量化全部允许的维数和系数向量，刻画唯一的互补序列对和分块递推，并要求有限状态机对每个正索引输出原题斜率所确定的整数差值。",
+      "credit": "Robbert Fokkink 与 Gandhar Joshi 在 arXiv:2506.13337v1 提出精确的猜想 4。论文承接 Kimberling 与 Moses 的早期问题，并沿用 Bosma 等人所用名称。论文定理 12 处理 A₁ 有界情形，TrureTuring 的固定声明给出一般情形的形式化证明。",
+      "motivation": "互补反递推序列可用线性项加差值来表示。猜想 4 问，对于每个正整数系数向量，能否把索引按系数和进制展开，再用有限状态机求出精确差值。",
+      "statement": "设 $k>1$ 为整数，$a=(a_1,\\ldots,a_k)$ 的各项均为正整数。令 $A=(A_n)_{n\\ge 1}$ 和 $B=(B_n)_{n\\ge 1}$ 为线性形式 $f(x)=a\\cdot x$ 确定的互补序列对。也就是说，$A$ 与 $B$ 都是严格递增的正整数序列，每个正整数恰好出现在其中一个序列中，且对每个 $n\\ge 1$，\n$$\nA_n=\\sum_{j=1}^{k}a_j B_{k(n-1)+j}.\n$$\n\n记 $\\tau=\\sum_{j=1}^{k}a_j$、$\\kappa=k\\tau+1$。对每个这样的系数向量 $a$，整数差值序列 $(A_n-\\kappa n)_{n\\ge 1}$ 是否都是 $\\tau$-自动序列？",
+      "title": "正整数系数反递推序列的牧师猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-023746-1986-FokkinkJoshiAntiRecurrenceAutomaticity",
+  "review_scope": {
+    "boundary_cases": "The first source block uses B₁ through Bₖ. Both zero entries are auxiliary. The output requirement starts at n = 1, and trace ≥ k > 1 ensures the standard positional digit alphabet.",
+    "correspondence": {
+      "conclusion": "For each admitted vector there is a unique source pair, as in Lemma 3, and the discrepancy of that pair has a finite deterministic base-trace evaluator on every positive index.",
+      "correspondence": "Paper indices n and j correspond to the Lean indices n₀ + 1 and j.val + 1. The positive sequences extend by zero, and the DFA reads the standard expansion from the most significant digit to recover the exact signed discrepancy.",
+      "definitions": "Source encodes strict increase, exclusive coverage of the positive integers, and equation (3). Trace, slope, and discrepancy implement the specified coefficient sum, slope, and signed difference. Automatic encodes the base-reading finite machine.",
+      "hypotheses": "The outer quantifiers cover every natural dimension greater than one and every vector of positive integers indexed by Fin k. These are precisely the restrictions in the preprint.",
+      "reviewer": "site-review-whXg3PQZG4_bU014aroUUAtK7WVAPRIGHYanLSpna5E",
+      "scope": "The target covers the unrestricted positive-coefficient formulation. The preprint gives restricted results, including Theorem 12 under A₁-boundedness. The broader complementary-sequence question of §5 concerns a different class.",
+      "source_statement": "The frozen README states the precise Conjecture 4 on p. 6, using §1 and equation (3) on p. 3, Lemma 3 on p. 4, and the base-reading DFAO definition on p. 5."
+    },
+    "dependencies": "The target imports Mathlib for finite sums, strict monotonicity, digits, finite types, and DFA evaluation. The source evidence comes from equation (3), Lemma 3, the DFAO definition, and Conjecture 4.",
+    "domains": "The length and coefficients are natural numbers with the specified strict lower bounds. Both sequences take natural values and are positive at positive indices. The discrepancy and each machine output take integer values.",
+    "nonvacuity": "Lemma 3 gives a pair for every admissible coefficient vector. The target includes this existence and the uniqueness of the pair. The preprint gives the anti-Fibonacci sequence for the admissible vector (1, 1).",
+    "preparer": "site-publication-5ac378ac4645dc68c4220587820d6e3b7fec0e28",
+    "reviewer": "site-review-whXg3PQZG4_bU014aroUUAtK7WVAPRIGHYanLSpna5E",
+    "source_sha256": "d7048c1c0cc7d73a3a96228ea5a0fa3cef2f74b63834f28a05568b22a42e49da",
+    "target_digest": "c608694b628899b5f6aeda8ac8dd9a08a9ebfa92f458cb41defb8bee599cd757"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Robbert Fokkink",
+      "Gandhar Joshi"
+    ],
+    "locator": "arXiv:2506.13337v1, Conjecture 4, printed and PDF p. 6. See §1, equation (3) on p. 3, Lemma 3 on p. 4, and the definition of a DFAO on p. 5.",
+    "path": "README.md",
+    "prior_credit": "Fokkink and Joshi give the precise base and slope in Conjecture 4, building on Kimberling and Moses’s conjectures on particular anti-recurrences. Lemma 3 establishes existence and uniqueness of the pair. Theorems 5 and 6 settle the anti-Pell and anti-Jacobsthal bounds, Theorem 8 gives the all-ones family, and Theorem 12 proves automaticity for the A₁-bounded case. The introduction and p. 6 credit Zaslavsky and Bosma et al. for earlier special cases.",
+    "revision": "5ac378ac4645dc68c4220587820d6e3b7fec0e28",
+    "sha256": "d7048c1c0cc7d73a3a96228ea5a0fa3cef2f74b63834f28a05568b22a42e49da"
+  },
+  "source_digest": "d7048c1c0cc7d73a3a96228ea5a0fa3cef2f74b63834f28a05568b22a42e49da",
+  "sources": {
+    "README.md": {
+      "sha256": "d7048c1c0cc7d73a3a96228ea5a0fa3cef2f74b63834f28a05568b22a42e49da"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Complementary sequences on positive indices, with auxiliary values at zero. -/\nstructure FokkinkJoshiAntiRecurrence.Source\n    (k : ℕ) (a : Fin k → ℕ) (A B : ℕ → ℕ) : Prop where\n  zeroA : A 0 = 0\n  zeroB : B 0 = 0\n  monoA : StrictMono A\n  monoB : StrictMono B\n  partition : ∀ x : ℕ, 0 < x →\n    ((∃ n : ℕ, 0 < n ∧ A n = x) ↔ ¬ ∃ m : ℕ, 0 < m ∧ B m = x)\n  recurrence : ∀ n : ℕ, A (n + 1) = ∑ j : Fin k, a j * B (k * n + j.val + 1)\n\ndef FokkinkJoshiAntiRecurrence.trace (k : ℕ) (a : Fin k → ℕ) : ℕ :=\n  ∑ j, a j\n\ndef FokkinkJoshiAntiRecurrence.slope (k : ℕ) (a : Fin k → ℕ) : ℕ :=\n  k * FokkinkJoshiAntiRecurrence.trace k a + 1\n\ndef FokkinkJoshiAntiRecurrence.discrepancy\n    (k : ℕ) (a : Fin k → ℕ) (A : ℕ → ℕ) (n : ℕ) : ℤ :=\n  (A n : ℤ) - (FokkinkJoshiAntiRecurrence.slope k a : ℤ) * n\n\n/-- Digits of the standard expansion, most significant first. -/\ndef FokkinkJoshiAntiRecurrence.digits\n    (base : ℕ) (hbase : 0 < base) (n : ℕ) : List (Fin base) :=\n  (Nat.digits base n).reverse.map fun d => ⟨d % base, Nat.mod_lt d hbase⟩\n\n/-- A finite deterministic machine with an integer output for each state. -/\ndef FokkinkJoshiAntiRecurrence.Automatic (base : ℕ) (f : ℕ → ℤ) : Prop :=\n  ∃ hbase : 0 < base, ∃ Q : Type, ∃ _ : Fintype Q,\n    ∃ machine : DFA (Fin base) Q, ∃ output : Q → ℤ,\n      ∀ n : ℕ, 0 < n →\n        output (machine.evalFrom machine.start\n          (FokkinkJoshiAntiRecurrence.digits base hbase n)) = f n\n\n/-- Fokkink and Joshi, arXiv:2506.13337v1, Conjecture 4. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (k : ℕ) (a : Fin k → ℕ), 1 < k → (∀ j, 0 < a j) →\n    ∃ A B : ℕ → ℕ, FokkinkJoshiAntiRecurrence.Source k a A B ∧\n      (∀ A' B', FokkinkJoshiAntiRecurrence.Source k a A' B' → A' = A ∧ B' = B) ∧\n      FokkinkJoshiAntiRecurrence.Automatic (FokkinkJoshiAntiRecurrence.trace k a)\n        (FokkinkJoshiAntiRecurrence.discrepancy k a A)\n",
+    "state": "preparing",
+    "target_digest": "c608694b628899b5f6aeda8ac8dd9a08a9ebfa92f458cb41defb8bee599cd757"
+  },
+  "target_id": "proposition"
+}
