@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-023746-1986-FokkinkJoshiAntiRecurrenceAutomaticity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $k>1$ be an integer and let $a=(a_1,\\ldots,a_k)$ have positive integer entries. Let $A=(A_n)_{n\\ge 1}$ and $B=(B_n)_{n\\ge 1}$ be the complementary pair determined by the linear form $f(x)=a\\cdot x$. Thus $A$ and $B$ are strictly increasing sequences of positive integers, every positive integer occurs in exactly one of them, and for every $n\\ge 1$,\n$$\nA_n=\\sum_{j=1}^{k}a_j B_{k(n-1)+j}.\n$$\n\nPut $\\tau=\\sum_{j=1}^{k}a_j$ and $\\kappa=k\\tau+1$. For every such coefficient vector $a$, is the integer-valued sequence $(A_n-\\kappa n)_{n\\ge 1}$ $\\tau$-automatic?",
+          "title": "The Clergyman’s Conjecture for positive-coefficient anti-recurrence sequences",
+          "value": "The conjecture would describe the exact deviation of every such anti-recurrence from the linear sequence $\\kappa n$ by a finite machine that reads the digits of the index."
+        },
+        "zh": {
+          "statement": "设 $k>1$ 为整数，$a=(a_1,\\ldots,a_k)$ 的各项均为正整数。令 $A=(A_n)_{n\\ge 1}$ 和 $B=(B_n)_{n\\ge 1}$ 为线性形式 $f(x)=a\\cdot x$ 确定的互补序列对。也就是说，$A$ 与 $B$ 都是严格递增的正整数序列，每个正整数恰好出现在其中一个序列中，且对每个 $n\\ge 1$，\n$$\nA_n=\\sum_{j=1}^{k}a_j B_{k(n-1)+j}.\n$$\n\n记 $\\tau=\\sum_{j=1}^{k}a_j$、$\\kappa=k\\tau+1$。对每个这样的系数向量 $a$，整数差值序列 $(A_n-\\kappa n)_{n\\ge 1}$ 是否都是 $\\tau$-自动序列？",
+          "title": "正整数系数反递推序列的牧师猜想",
+          "value": "若猜想成立，只需用有限状态机读入索引的数字，就能求出每个这类反递推序列偏离线性序列 $\\kappa n$ 的精确差值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Robbert Fokkink",
+          "Gandhar Joshi"
+        ],
+        "locator": "arXiv:2506.13337v1, Conjecture 4, printed and PDF p. 6. See §1, equation (3) on p. 3, Lemma 3 on p. 4, and the definition of a DFAO on p. 5.",
+        "path": "README.md",
+        "prior_credit": "Fokkink and Joshi give the precise base and slope in Conjecture 4, building on Kimberling and Moses’s conjectures on particular anti-recurrences. Lemma 3 establishes existence and uniqueness of the pair. Theorems 5 and 6 settle the anti-Pell and anti-Jacobsthal bounds, Theorem 8 gives the all-ones family, and Theorem 12 proves automaticity for the A₁-bounded case. The introduction and p. 6 credit Zaslavsky and Bosma et al. for earlier special cases.",
+        "revision": "5ac378ac4645dc68c4220587820d6e3b7fec0e28",
+        "sha256": "d7048c1c0cc7d73a3a96228ea5a0fa3cef2f74b63834f28a05568b22a42e49da"
+      },
+      "state": "preparing",
+      "target_digest": "c608694b628899b5f6aeda8ac8dd9a08a9ebfa92f458cb41defb8bee599cd757"
+    }
+  }
 }
